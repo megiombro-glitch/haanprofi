@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Barlow', system-ui, sans-serif; background: #23272c; color: #eceef1; }
+  a { color: #7ea0e0; text-decoration: none; }
+  a:hover { color: #a9c1f0; }
+  input, textarea, button, select { font-family: inherit; }
+  ::placeholder { color: #7d848d; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; display:flex; flex-direction:column; background:#23272c;">
+
+  <!-- ============ HEADER ============ -->
+  <header style="position:sticky; top:0; z-index:40; background:linear-gradient(180deg,#f6f7f9,#e6e8ec); border-bottom:3px solid #22315d; box-shadow:0 2px 14px rgba(0,0,0,.35);">
+    <div style="max-width:1240px; margin:0 auto; padding:10px 22px; display:flex; align-items:center; gap:22px;">
+      <button onClick="{{ goHome }}" style="display:flex; align-items:center; gap:0; background:none; border:none; cursor:pointer; padding:0;">
+        <img src="assets/haan-logo.jpg" alt="HAAN Professional" style="height:52px; width:auto; display:block; mix-blend-mode:multiply;">
+      </button>
+      <nav style="display:flex; gap:4px; margin-left:8px;">
+        <button onClick="{{ goHome }}" style="background:none; border:none; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:16px; letter-spacing:.5px; text-transform:uppercase; color:#2a2f36; padding:10px 14px; border-radius:4px;" style-hover="background:rgba(34,49,93,.1); color:#22315d;">Početna</button>
+        <button onClick="{{ goKatalog }}" style="background:none; border:none; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:16px; letter-spacing:.5px; text-transform:uppercase; color:#2a2f36; padding:10px 14px; border-radius:4px;" style-hover="background:rgba(34,49,93,.1); color:#22315d;">Ponuda</button>
+        <button onClick="{{ goOnama }}" style="background:none; border:none; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:16px; letter-spacing:.5px; text-transform:uppercase; color:#2a2f36; padding:10px 14px; border-radius:4px;" style-hover="background:rgba(34,49,93,.1); color:#22315d;">O nama</button>
+        <button onClick="{{ goKontakt }}" style="background:none; border:none; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:16px; letter-spacing:.5px; text-transform:uppercase; color:#2a2f36; padding:10px 14px; border-radius:4px;" style-hover="background:rgba(34,49,93,.1); color:#22315d;">Kontakt</button>
+      </nav>
+      <div style="flex:1;"></div>
+      <a href="tel:+38761563383" style="display:inline-flex; align-items:center; gap:9px; background:#22315d; color:#fff; text-decoration:none; font-family:'Barlow Condensed'; font-weight:700; font-size:15px; letter-spacing:.6px; text-transform:uppercase; padding:11px 20px; border-radius:5px;" style-hover="background:#2c3f78;">📞 +387 61 563 383</a>
+    </div>
+  </header>
+
+  <main style="flex:1;">
+
+    <!-- ============ HOME ============ -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div id="top">
+      <!-- HERO -->
+      <section style="position:relative; background:#191c20; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.06);">
+        <div style="position:absolute; inset:0; background:repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 22px);"></div>
+        <div style="position:absolute; top:-80px; right:-60px; width:520px; height:520px; background:radial-gradient(circle,rgba(34,49,93,.55),transparent 70%);"></div>
+        <div style="position:relative; max-width:1240px; margin:0 auto; padding:76px 22px 84px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:start;">
+          <div data-reveal>
+            <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(194,59,59,.15); border:1px solid rgba(194,59,59,.4); color:#e78585; font-family:'Barlow Condensed'; font-weight:700; font-size:14px; letter-spacing:1.5px; text-transform:uppercase; padding:6px 14px; border-radius:4px; margin-bottom:22px;">Profesionalna oprema i materijali</div>
+            <h1 style="font-family:'Barlow Condensed'; font-weight:800; font-size:64px; line-height:.98; letter-spacing:-.5px; margin:0 0 20px; text-transform:uppercase; color:#fff;">Sve za majstora <span style="color:#7ea0e0;">na jednom mjestu</span></h1>
+            <p style="font-size:19px; line-height:1.6; color:#d4d9df; font-weight:600; margin:0 0 18px; max-width:540px;">Boje i lakovi, električni alat, HTZ zaštitna oprema i građevinski materijali provjerenog kvaliteta. Za profesionalce, firme i domaćinstvo — po povoljnim cijenama.</p>
+            <p style="font-size:18px; line-height:1.7; color:#e6e9ed; font-weight:600; margin:0 0 32px; max-width:540px;">Pravi izbor počinje dobrim savjetom. Iskoristite naše dugogodišnje iskustvo u toniranju boja i profesionalnoj opremi kako biste odabrali proizvode koji će dati najbolje rezultate. Bez nagađanja, bez nepotrebnih troškova – samo provjerena rješenja, stručna preporuka i proizvodi kojima možete vjerovati. Posjetite nas i uvjerite se zašto nam kupci iznova poklanjaju svoje povjerenje.</p>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <button onClick="{{ goKatalog }}" style="background:#c23b3b; color:#fff; border:none; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:18px; letter-spacing:.8px; text-transform:uppercase; padding:15px 30px; border-radius:5px;" style-hover="background:#d24949;">Pogledaj ponudu</button>
+              <button onClick="{{ goKontakt }}" style="background:transparent; color:#eceef1; border:1.5px solid rgba(255,255,255,.28); cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:18px; letter-spacing:.8px; text-transform:uppercase; padding:15px 30px; border-radius:5px;" style-hover="border-color:#fff; background:rgba(255,255,255,.05);">Kontaktiraj nas</button>
+            </div>
+          </div>
+          <div data-reveal data-reveal-delay="120" style="aspect-ratio:4/3; border-radius:8px; border:1px solid rgba(255,255,255,.12); background:#fff; display:flex; align-items:center; justify-content:center; padding:34px; box-shadow:0 18px 50px rgba(0,0,0,.4);">
+            <img src="assets/haan-logo.jpg" alt="HAAN Professional" style="max-width:100%; max-height:100%; width:auto; height:auto; display:block;">
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST STRIP -->
+      <section style="background:#22315d;">
+        <div style="max-width:1240px; margin:0 auto; padding:22px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+          <div data-reveal data-stagger style="text-align:center;"><div style="font-family:'Barlow Condensed'; font-weight:800; font-size:22px; color:#fff; text-transform:uppercase;">Brza dostava</div><div style="font-size:14px; color:#aeb9d6;">po cijeloj BiH</div></div>
+          <div data-reveal data-stagger style="text-align:center;"><div style="font-family:'Barlow Condensed'; font-weight:800; font-size:22px; color:#fff; text-transform:uppercase;">Provjeren kvalitet</div><div style="font-size:14px; color:#aeb9d6;">poznati brendovi</div></div>
+          <div data-reveal data-stagger style="text-align:center;"><div style="font-family:'Barlow Condensed'; font-weight:800; font-size:22px; color:#fff; text-transform:uppercase;">Stručna podrška</div><div style="font-size:14px; color:#aeb9d6;">savjet majstora</div></div>
+          <div data-reveal data-stagger style="text-align:center;"><div style="font-family:'Barlow Condensed'; font-weight:800; font-size:22px; color:#fff; text-transform:uppercase;">Povoljne cijene</div><div style="font-size:14px; color:#aeb9d6;">veleprodaja i maloprodaja</div></div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section id="katalog" style="max-width:1240px; margin:0 auto; padding:64px 22px 20px; scroll-margin-top:80px;">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:30px;">
+          <div>
+            <div style="width:46px; height:4px; background:#c23b3b; margin-bottom:14px;"></div>
+            <h2 style="font-family:'Barlow Condensed'; font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.3px; margin:0; color:#fff;">Kategorije</h2>
+          </div>
+          <button onClick="{{ goKatalog }}" style="background:none; border:none; color:#7ea0e0; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:16px; text-transform:uppercase; letter-spacing:.6px;" style-hover="color:#a9c1f0;">Svi proizvodi →</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px;">
+          <sc-for list="{{ homeCategories }}" as="cat" hint-placeholder-count="0">
+            <button data-reveal data-stagger onClick="{{ cat.onClick }}" style="text-align:left; cursor:pointer; background:#2c3137; border:1px solid rgba(255,255,255,.08); border-radius:8px; overflow:hidden; padding:0;" style-hover="border-color:#3a5aa0; transform:translateY(-3px);">
+              <div style="height:130px; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.06); background:repeating-linear-gradient(45deg,#333941 0 12px,#2d323a 12px 24px);">{{ cat.thumb }}</div>
+              <div style="padding:16px 18px 18px;">
+                <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:22px; text-transform:uppercase; color:#fff; margin-bottom:4px;">{{ cat.label }}</div>
+                <div style="font-size:14px; color:#9aa1aa;">{{ cat.count }} proizvoda</div>
+              </div>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <!-- TONIRANJE -->
+      <section style="max-width:1240px; margin:0 auto; padding:52px 22px 72px;">
+        <div style="width:46px; height:4px; background:#c23b3b; margin-bottom:14px;"></div>
+        <h2 style="font-family:'Barlow Condensed'; font-weight:800; font-size:40px; text-transform:uppercase; letter-spacing:-.3px; margin:0 0 10px; color:#fff;">Profesionalno toniranje boja</h2>
+        <p style="font-size:18px; line-height:1.65; color:#c6ccd3; font-weight:500; margin:0 0 34px; max-width:760px;">Toniramo boje po vašoj mjeri — precizno, brzo i po bilo kojem uzorku. Uz kompjutersko doziranje i dugogodišnje iskustvo pogađamo tačan ton iz prvog puta, za automobile, fasade i unutrašnje prostore.</p>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;">
+          <div data-reveal data-stagger style="background:#2c3137; border:1px solid rgba(255,255,255,.08); border-radius:9px; padding:26px;">
+            <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:24px; text-transform:uppercase; color:#7ea0e0; margin-bottom:8px;">Boje za automobile</div>
+            <p style="font-size:15px; line-height:1.6; color:#9aa1aa; margin:0;">Toniranje auto-lakova po kodu boje ili uzorku — bazni i 2K lakovi, lak i razrjeđivači spremni za nanošenje.</p>
+          </div>
+          <div data-reveal data-stagger style="background:#2c3137; border:1px solid rgba(255,255,255,.08); border-radius:9px; padding:26px;">
+            <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:24px; text-transform:uppercase; color:#7ea0e0; margin-bottom:8px;">Fasadne i zidne boje</div>
+            <p style="font-size:15px; line-height:1.6; color:#9aa1aa; margin:0;">Bilo koja nijansa iz karte boja — dosljedan ton u svakoj kanti, od male popravke do cijele fasade.</p>
+          </div>
+          <div data-reveal data-stagger style="background:#2c3137; border:1px solid rgba(255,255,255,.08); border-radius:9px; padding:26px;">
+            <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:24px; text-transform:uppercase; color:#7ea0e0; margin-bottom:8px;">Usklađivanje uzorka</div>
+            <p style="font-size:15px; line-height:1.6; color:#9aa1aa; margin:0;">Donesite uzorak stare boje ili predmet — pronaći ćemo i izmiješati odgovarajuću nijansu.</p>
+          </div>
+        </div>
+        <div data-reveal style="margin-top:28px; background:#22315d; border-radius:10px; padding:26px 30px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;">
+          <div>
+            <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:26px; text-transform:uppercase; color:#fff; margin-bottom:4px;">Trebate tačan ton?</div>
+            <div style="font-size:16px; color:#c3cee6;">Svratite ili nas pozovite — tonirat ćemo dok čekate.</div>
+          </div>
+          <button onClick="{{ goKontakt }}" style="background:#c23b3b; color:#fff; border:none; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:18px; letter-spacing:.8px; text-transform:uppercase; padding:15px 34px; border-radius:6px; white-space:nowrap;" style-hover="background:#d24949;">Kontaktiraj nas</button>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+    <!-- ============ O NAMA ============ -->
+    <sc-if value="{{ isOnama }}" hint-placeholder-val="">
+    <div id="onama" style="scroll-margin-top:80px;">
+      <section style="background:#191c20; border-bottom:1px solid rgba(255,255,255,.06);">
+        <div style="max-width:1240px; margin:0 auto; padding:22px;">
+          <div style="width:38px; height:3px; background:#c23b3b; margin-bottom:8px;"></div>
+          <h1 style="font-family:'Barlow Condensed'; font-weight:800; font-size:34px; text-transform:uppercase; letter-spacing:-.3px; margin:0; color:#fff;">O nama</h1>
+        </div>
+      </section>
+      <section style="max-width:1240px; margin:0 auto; padding:56px 22px; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;">
+        <div>
+          <p style="font-size:18px; line-height:1.7; color:#d4d9df; font-weight:600; margin:0 0 20px;">HAAN Professional je specijalizovana prodavnica boja i lakova, električnog alata, HTZ zaštitne opreme i građevinskih materijala. Kod nas na jednom mjestu pronalazite sve što je potrebno profesionalnim majstorima, gradilištima i domaćinstvima — provjereno, kompletno i uvijek na zalihi.</p>
+          <p style="font-size:18px; line-height:1.7; color:#d4d9df; font-weight:600; margin:0 0 28px;">Sarađujemo isključivo s provjerenim proizvođačima i iza svakog proizvoda stojimo stručnim savjetom i iskustvom. Naš cilj je jasan: da svaki kupac dobije pravo rješenje, po poštenoj cijeni i uz brzu, pouzdanu dostavu. Vaše povjerenje gradimo kvalitetom — narudžbu za narudžbom.</p>
+          <button onClick="{{ goKatalog }}" style="background:#c23b3b; color:#fff; border:none; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:21px; letter-spacing:.9px; text-transform:uppercase; padding:18px 40px; border-radius:6px; margin-top:8px;" style-hover="background:#d24949;">Pogledaj ponudu</button>
+        </div>
+        <div style="aspect-ratio:4/3; border-radius:8px; border:1px solid rgba(255,255,255,.1); overflow:hidden;">
+          <img src="assets/onama-radnja.jpg" alt="HAAN Professional prodavnica" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+      </section>
+      <section style="max-width:1240px; margin:0 auto; padding:0 22px 72px;">
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;">
+          <div data-reveal style="background:#2c3137; border:1px solid rgba(255,255,255,.08); border-radius:8px; padding:26px;"><div style="font-family:'Barlow Condensed'; font-weight:800; font-size:24px; text-transform:uppercase; color:#7ea0e0; margin-bottom:8px;">Širok asortiman</div><p style="font-size:15px; line-height:1.55; color:#9aa1aa; margin:0;">Sve na jednom mjestu — od boja do alata i zaštitne opreme.</p></div>
+          <div data-reveal data-reveal-delay="110" style="background:#2c3137; border:1px solid rgba(255,255,255,.08); border-radius:8px; padding:26px;"><div style="font-family:'Barlow Condensed'; font-weight:800; font-size:24px; text-transform:uppercase; color:#7ea0e0; margin-bottom:8px;">Kvalitet</div><p style="font-size:15px; line-height:1.55; color:#9aa1aa; margin:0;">Proizvodi provjerenih i priznatih proizvođača.</p></div>
+          <div data-reveal data-reveal-delay="220" style="background:#2c3137; border:1px solid rgba(255,255,255,.08); border-radius:8px; padding:26px;"><div style="font-family:'Barlow Condensed'; font-weight:800; font-size:24px; text-transform:uppercase; color:#7ea0e0; margin-bottom:8px;">Podrška</div><p style="font-size:15px; line-height:1.55; color:#9aa1aa; margin:0;">Stručan savjet i pomoć pri odabiru proizvoda.</p></div>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+    <!-- ============ KONTAKT ============ -->
+    <sc-if value="{{ isKontakt }}" hint-placeholder-val="">
+    <div id="kontakt" style="scroll-margin-top:80px;">
+      <section style="background:#191c20; border-bottom:1px solid rgba(255,255,255,.06);">
+        <div style="max-width:1240px; margin:0 auto; padding:22px;">
+          <div style="width:38px; height:3px; background:#c23b3b; margin-bottom:8px;"></div>
+          <h1 style="font-family:'Barlow Condensed'; font-weight:800; font-size:34px; text-transform:uppercase; letter-spacing:-.3px; margin:0; color:#fff;">Kontakt</h1>
+        </div>
+      </section>
+      <section style="max-width:1240px; margin:0 auto; padding:52px 22px 72px; display:grid; grid-template-columns:.95fr 1.05fr; gap:44px;">
+        <div>
+          <h2 style="font-family:'Barlow Condensed'; font-weight:800; font-size:30px; text-transform:uppercase; letter-spacing:.3px; color:#fff; margin:0 0 6px;">HAAN Professional</h2>
+          <div style="width:44px; height:3px; background:#c23b3b; margin-bottom:24px;"></div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; gap:16px; align-items:flex-start; background:#23272c; border:1px solid rgba(255,255,255,.08); border-radius:9px; padding:18px 20px;">
+              <div style="flex-shrink:0; width:42px; height:42px; border-radius:8px; background:#22315d; display:flex; align-items:center; justify-content:center; color:#9dbaf0; font-size:20px;">📍</div>
+              <div><div style="font-family:'Barlow Condensed'; font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:1.2px; color:#8b929b; margin-bottom:3px;">Adresa</div><div style="font-size:17px; font-weight:600; color:#f2f4f6; line-height:1.4;">Ul. Bosanskih kraljeva bb<br>75320 Gračanica, Bosna i Hercegovina</div></div>
+            </div>
+            <div style="display:flex; gap:16px; align-items:flex-start; background:#23272c; border:1px solid rgba(255,255,255,.08); border-radius:9px; padding:18px 20px;">
+              <div style="flex-shrink:0; width:42px; height:42px; border-radius:8px; background:#22315d; display:flex; align-items:center; justify-content:center; color:#9dbaf0; font-size:20px;">📞</div>
+              <div><div style="font-family:'Barlow Condensed'; font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:1.2px; color:#8b929b; margin-bottom:3px;">Telefon</div><div style="font-size:18px; font-weight:700; line-height:1.5;"><a href="tel:+38761563383" style="color:#9dbaf0;">+387 61 563 383</a></div></div>
+            </div>
+            <div style="display:flex; gap:16px; align-items:flex-start; background:#23272c; border:1px solid rgba(255,255,255,.08); border-radius:9px; padding:18px 20px;">
+              <div style="flex-shrink:0; width:42px; height:42px; border-radius:8px; background:#22315d; display:flex; align-items:center; justify-content:center; color:#9dbaf0; font-size:20px;">🕒</div>
+              <div><div style="font-family:'Barlow Condensed'; font-weight:700; font-size:15px; text-transform:uppercase; letter-spacing:1.2px; color:#8b929b; margin-bottom:3px;">Radno vrijeme</div><div style="font-size:17px; font-weight:600; color:#f2f4f6; line-height:1.5;">Pon – Pet: 08:00 – 17:00<br>Subota: 08:00 – 14:00</div></div>
+            </div>
+          </div>
+          <div style="margin-top:24px; border-radius:8px; overflow:hidden; border:1px solid rgba(255,255,255,.12);">
+            <iframe src="map.html" title="Lokacija HAAN Professional" style="width:100%; height:300px; border:none; display:block;"></iframe>
+          </div>
+        </div>
+        <div style="background:#2c3137; border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:30px;">
+          <sc-if value="{{ contactSent }}" hint-placeholder-val="">
+            <div style="text-align:center; padding:40px 10px;">
+              <div style="font-family:'Barlow Condensed'; font-weight:800; font-size:30px; text-transform:uppercase; color:#7ea0e0; margin-bottom:12px;">Poruka poslana!</div>
+              <p style="font-size:16px; color:#c6ccd3; margin:0;">Hvala na poruci. Javit ćemo se u najkraćem roku.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ contactForm }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ sendContact }}">
+            <h2 style="font-family:'Barlow Condensed'; font-weight:700; font-size:24px; text-transform:uppercase; color:#fff; margin:0 0 20px;">Pošaljite upit</h2>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <input required placeholder="Ime i prezime" style="background:#23272c; border:1px solid rgba(255,255,255,.14); color:#eceef1; font-size:15px; padding:13px 15px; border-radius:6px; outline:none;">
+              <input required placeholder="Telefon ili e-mail" style="background:#23272c; border:1px solid rgba(255,255,255,.14); color:#eceef1; font-size:15px; padding:13px 15px; border-radius:6px; outline:none;">
+              <textarea required rows="5" placeholder="Vaša poruka…" style="background:#23272c; border:1px solid rgba(255,255,255,.14); color:#eceef1; font-size:15px; padding:13px 15px; border-radius:6px; outline:none; resize:vertical;"></textarea>
+              <button type="submit" style="background:#c23b3b; color:#fff; border:none; cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:17px; letter-spacing:.8px; text-transform:uppercase; padding:14px; border-radius:6px;" style-hover="background:#d24949;">Pošalji</button>
+            </div>
+          </form>
+          </sc-if>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+
+    </sc-if>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#191c20; border-top:1px solid rgba(255,255,255,.07); margin-top:auto;">
+    <div style="max-width:1240px; margin:0 auto; padding:48px 22px 26px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:36px;">
+      <div>
+        <div style="display:inline-block; background:#fff; padding:8px 12px; border-radius:6px; margin-bottom:16px;"><img src="assets/haan-logo.jpg" alt="HAAN Professional" style="height:46px; width:auto; display:block; mix-blend-mode:multiply;"></div>
+        <p style="font-size:15px; line-height:1.6; color:#9aa1aa; margin:0; max-width:340px;">Boje i lakovi, alat, HTZ oprema i materijali za profesionalce i domaćinstvo.</p>
+      </div>
+      <div>
+        <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:16px; text-transform:uppercase; letter-spacing:1px; color:#fff; margin-bottom:14px;">Navigacija</div>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <button onClick="{{ goHome }}" style="background:none; border:none; text-align:left; cursor:pointer; color:#9aa1aa; font-size:15px; padding:0;" style-hover="color:#eceef1;">Početna</button>
+          <button onClick="{{ goKatalog }}" style="background:none; border:none; text-align:left; cursor:pointer; color:#9aa1aa; font-size:15px; padding:0;" style-hover="color:#eceef1;">Ponuda</button>
+          <button onClick="{{ goOnama }}" style="background:none; border:none; text-align:left; cursor:pointer; color:#9aa1aa; font-size:15px; padding:0;" style-hover="color:#eceef1;">O nama</button>
+          <button onClick="{{ goKontakt }}" style="background:none; border:none; text-align:left; cursor:pointer; color:#9aa1aa; font-size:15px; padding:0;" style-hover="color:#eceef1;">Kontakt</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Barlow Condensed'; font-weight:700; font-size:16px; text-transform:uppercase; letter-spacing:1px; color:#fff; margin-bottom:14px;">Kontakt</div>
+        <div style="font-size:15px; line-height:1.7; color:#9aa1aa;">Ul. Bosanskih kraljeva bb<br>75320 Gračanica, BiH<br><a href="tel:+38761563383" style="color:#7ea0e0;">+387 61 563 383</a></div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.06);"><div style="max-width:1240px; margin:0 auto; padding:16px 22px; font-size:13px; color:#6f767e;">© 2026 HAAN Professional. Sva prava zadržana.</div></div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;}}">
+class Component extends DCLogic {
+  state = { page: 'home', category: 'sve', query: '', cart: {}, cartOpen: false, ordered: false, contactSent: false };
+
+  products = [
+    { id: 'b1', name: 'Fasadna boja bijela 25kg', cat: 'boje', catLabel: 'Boje i lakovi', kind: 'BOJA', unit: 'kanta 25 kg', price: 89, img: 'assets/fasakril-25kg.jpg' },
+    { id: 'b2', name: 'Disperzivna unutrašnja boja 15L', cat: 'boje', catLabel: 'Boje i lakovi', kind: 'BOJA', unit: 'kanta 15 L', price: 42, img: 'assets/bk-pol-15l.jpg' },
+    { id: 'b3', name: 'Osnovna boja / prajmer 5L', cat: 'boje', catLabel: 'Boje i lakovi', kind: 'BOJA', unit: 'kanta 5 L', price: 34, badge: 'Akcija', img: 'assets/komokor-prajmer-5l.jpg' },
+    { id: 'b4', name: 'Alkidni lak bezbojni 0.75L', cat: 'boje', catLabel: 'Boje i lakovi', kind: 'LAK', unit: 'limenka 0.75 L', price: 18 },
+    { id: 'b5', name: 'Emajl lak u boji 0.75L', cat: 'boje', catLabel: 'Boje i lakovi', kind: 'LAK', unit: 'limenka 0.75 L', price: 21, img: 'assets/emajl-lak-075.jpg' },
+    { id: 'b6', name: 'Lazura za drvo — orah 2.5L', cat: 'boje', catLabel: 'Boje i lakovi', kind: 'LAK', unit: 'kanta 2.5 L', price: 27 },
+    { id: 'a1', name: 'Udarna bušilica 850W', cat: 'alati', catLabel: 'Alati', kind: 'ALAT', unit: 'sa koferom', price: 129, img: 'assets/udarna-busilica-850w.webp' },
+    { id: 'a2', name: 'Aku bušilica-odvijač 18V', cat: 'alati', catLabel: 'Alati', kind: 'ALAT', unit: '2 baterije + punjač', price: 189, badge: 'Novo', img: 'assets/aku-busilica-18v.webp' },
+    { id: 'a3', name: 'Ugaona brusilica 125mm', cat: 'alati', catLabel: 'Alati', kind: 'ALAT', unit: '900 W', price: 99 },
+    { id: 'a4', name: 'Ekscentrična brusilica 480W', cat: 'alati', catLabel: 'Alati', kind: 'ALAT', unit: 'disk 125 mm', price: 149 },
+    { id: 'a5', name: 'Vibraciona brusilica 300W', cat: 'alati', catLabel: 'Alati', kind: 'ALAT', unit: 'sa vrećicom za prašinu', price: 119 },
+    { id: 'h1', name: 'Zaštitne rukavice nitril', cat: 'htz', catLabel: 'HTZ oprema', kind: 'HTZ', unit: 'par', price: 6 },
+    { id: 'h2', name: 'Zaštitne naočare', cat: 'htz', catLabel: 'HTZ oprema', kind: 'HTZ', unit: 'prozirne', price: 9 },
+    { id: 'h3', name: 'Respirator FFP2 (10 kom)', cat: 'htz', catLabel: 'HTZ oprema', kind: 'HTZ', unit: 'pakovanje 10 kom', price: 14 },
+    { id: 'h4', name: 'Radni kombinezon', cat: 'htz', catLabel: 'HTZ oprema', kind: 'HTZ', unit: 'veličine S–XXL', price: 59, badge: 'Akcija' },
+    { id: 'm1', name: 'Silikon sanitarni', cat: 'materijali', catLabel: 'Materijali', kind: 'MATERIJAL', unit: 'kartuša 280 ml', price: 7 },
+    { id: 'm2', name: 'Brusni papir set 10 kom', cat: 'materijali', catLabel: 'Materijali', kind: 'MATERIJAL', unit: 'granulacija 80–240', price: 12 },
+    { id: 'm3', name: 'Gips-karton ploča 12.5mm', cat: 'materijali', catLabel: 'Materijali', kind: 'MATERIJAL', unit: '1200 × 2500 mm', price: 19 },
+  ];
+
+  cats = [
+    { key: 'sve', label: 'Svi proizvodi' },
+    { key: 'boje', label: 'Boje i lakovi' },
+    { key: 'alati', label: 'Alati' },
+    { key: 'htz', label: 'HTZ oprema' },
+    { key: 'materijali', label: 'Materijali' },
+  ];
+
+  fmt(n) { return n.toLocaleString('de-DE') + ' KM'; }
+  reveal(el) {
+    el.style.transitionDelay = (el.getAttribute('data-reveal-delay') || 0) + 'ms';
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+    if (this.revealObserver) this.revealObserver.unobserve(el);
+  }
+  inView(el) {
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    return r.top < vh * 0.92 && r.bottom > 0;
+  }
+  componentDidMount() {
+    if ('IntersectionObserver' in window) {
+      this.revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) this.reveal(e.target); });
+      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    }
+    this.armReveals();
+    // Failsafe: nothing should ever stay hidden.
+    this._revealFailsafe = setTimeout(() => {
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        if (el.style.opacity === '0') this.reveal(el);
+      });
+    }, 900);
+  }
+  componentDidUpdate() { this.armReveals(); }
+  componentWillUnmount() {
+    if (this.revealObserver) this.revealObserver.disconnect();
+    if (this._revealFailsafe) clearTimeout(this._revealFailsafe);
+  }
+  armReveals() {
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.__revealArmed) return;
+      el.__revealArmed = true;
+      let delay = parseInt(el.getAttribute('data-reveal-delay') || '0', 10);
+      if (el.hasAttribute('data-stagger')) {
+        let i = 0, p = el.previousElementSibling;
+        while (p) { if (p.hasAttribute && p.hasAttribute('data-stagger')) i++; p = p.previousElementSibling; }
+        delay = i * 90;
+      }
+      el.setAttribute('data-reveal-delay', delay);
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity .65s cubic-bezier(.16,.72,.3,1), transform .65s cubic-bezier(.16,.72,.3,1)';
+      el.style.willChange = 'opacity, transform';
+      if (this.inView(el)) { this.reveal(el); return; }
+      if (this.revealObserver) this.revealObserver.observe(el);
+      else this.reveal(el);
+    });
+  }
+  go(page) { this.setState({ page, cartOpen: false }); window.scrollTo(0, 0); }
+  scrollToId(id) {
+    if (id === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+  }
+  navTo(id) {
+    this.setState({ cartOpen: false });
+    if (this.state.page === 'checkout') {
+      this.setState({ page: 'home', ordered: false });
+      setTimeout(() => this.scrollToId(id), 70);
+    } else {
+      this.scrollToId(id);
+    }
+  }
+
+  addToCart(id) {
+    this.setState(s => ({ cart: { ...s.cart, [id]: (s.cart[id] || 0) + 1 }, cartOpen: true }));
+  }
+  incItem(id) { this.setState(s => ({ cart: { ...s.cart, [id]: (s.cart[id] || 0) + 1 } })); }
+  decItem(id) {
+    this.setState(s => {
+      const q = (s.cart[id] || 0) - 1; const c = { ...s.cart };
+      if (q <= 0) delete c[id]; else c[id] = q;
+      return { cart: c };
+    });
+  }
+  removeItem(id) { this.setState(s => { const c = { ...s.cart }; delete c[id]; return { cart: c }; }); }
+
+  renderVals() {
+    const { page, category, query, cart, cartOpen, ordered, contactSent } = this.state;
+    const q = query.trim().toLowerCase();
+
+    const decorate = (p) => { const img = p.img || 'assets/komokor-prajmer-5l.jpg'; return { ...p, img, priceLabel: this.fmt(p.price), noImg: false, onAdd: () => this.addToCart(p.id) }; };
+
+    let filtered = this.products.filter(p => category === 'sve' || p.cat === category);
+    if (q) filtered = filtered.filter(p => p.name.toLowerCase().includes(q) || p.catLabel.toLowerCase().includes(q));
+    filtered = filtered.map(decorate);
+
+    const catCount = (k) => this.products.filter(p => p.cat === k).length;
+    const homeCategories = [
+      { key: 'boje', label: 'Boje i lakovi', tag: 'BOJE / LAKOVI', count: catCount('boje'), img: 'assets/kat-boje.jpg' },
+      { key: 'alati', label: 'Alati', tag: 'BUŠILICE / BRUSILICE', count: catCount('alati'), img: 'assets/kat-alati.jpg' },
+      { key: 'htz', label: 'HTZ oprema', tag: 'ZAŠTITNA OPREMA', count: catCount('htz'), img: 'assets/kat-htz.webp' },
+      { key: 'materijali', label: 'Materijali', tag: 'GRAĐEVINSKI MATERIJAL', count: catCount('materijali'), img: 'assets/kat-materijali.jpg' },
+    ].map(c => ({
+      ...c,
+      thumb: React.createElement('img', { src: c.img, alt: c.label, style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block' } }),
+      onClick: () => { this.setState({ category: c.key }); this.go('katalog'); },
+    }));
+
+    const featured = ['b3', 'a2', 'a3', 'h4'].map(id => decorate(this.products.find(p => p.id === id)));
+
+    const chipBase = "cursor:pointer; font-family:'Barlow Condensed'; font-weight:700; font-size:15px; letter-spacing:.6px; text-transform:uppercase; padding:9px 18px; border-radius:6px; border:1px solid;";
+    const categories = this.cats.map(c => ({
+      ...c,
+      onClick: () => this.setState({ category: c.key }),
+      style: category === c.key
+        ? chipBase + ' background:#22315d; color:#fff; border-color:#22315d;'
+        : chipBase + ' background:#2c3137; color:#c6ccd3; border-color:rgba(255,255,255,.12);',
+    }));
+
+    const cartItems = Object.keys(cart).map(id => {
+      const p = this.products.find(x => x.id === id);
+      const qty = cart[id];
+      return { id, name: p.name, kind: p.kind, qty, lineLabel: this.fmt(p.price * qty),
+        onInc: () => this.incItem(id), onDec: () => this.decItem(id), onRemove: () => this.removeItem(id) };
+    });
+    const cartCount = cartItems.reduce((n, it) => n + it.qty, 0);
+    const cartTotal = Object.keys(cart).reduce((sum, id) => sum + this.products.find(x => x.id === id).price * cart[id], 0);
+
+    return {
+      cartCount,
+      cartTotalLabel: this.fmt(cartTotal),
+      cartItems,
+      cartEmpty: cartItems.length === 0,
+      cartHasItems: cartItems.length > 0,
+      cartOpen,
+      isHome: page !== 'checkout', isKatalog: page !== 'checkout', isOnama: page !== 'checkout',
+      isKontakt: page !== 'checkout', isCheckout: page === 'checkout',
+      filteredProducts: filtered,
+      hasResults: filtered.length > 0,
+      noResults: filtered.length === 0,
+      homeCategories, featured, categories,
+      query,
+      ordered, checkoutForm: !ordered,
+      contactSent, contactForm: !contactSent,
+      goHome: () => this.navTo('top'),
+      goKatalog: () => this.navTo('katalog'),
+      goOnama: () => this.navTo('onama'),
+      goKontakt: () => this.navTo('kontakt'),
+      goCheckout: () => { if (cartItems.length) this.go('checkout'); },
+      openCart: () => this.setState({ cartOpen: true }),
+      closeCart: () => this.setState({ cartOpen: false }),
+      closeAndKatalog: () => { this.setState({ cartOpen: false }); this.navTo('katalog'); },
+      setQuery: (e) => this.setState({ query: e.target.value }),
+      placeOrder: (e) => { if (e) e.preventDefault(); this.setState({ ordered: true, cart: {} }); window.scrollTo(0, 0); },
+      sendContact: (e) => { if (e) e.preventDefault(); this.setState({ contactSent: true }); },
+    };
+  }
+}
+</script>
+</body>
+</html>
